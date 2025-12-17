@@ -12,10 +12,11 @@ public class SeatDAO {
     public Seat getAvailableSeat(int trainId, String classType, String journeyDate) {
         String sql = "SELECT s.* FROM seats s " +
                      "WHERE s.train_id = ? AND s.class_type = ? AND s.status = 'AVAILABLE' " +
-                     "AND s.seat_id NOT IN (" +
-                     "  SELECT b.seat_id FROM bookings b " +
+                     "AND s.seat_number NOT IN (" +
+                     "  SELECT b.seat_number FROM bookings b " +
                      "  WHERE b.train_id = ? AND b.journey_date = ? " +
-                     "  AND b.status = 'CONFIRMED' AND b.seat_id IS NOT NULL" +
+                     "  AND b.status = 'CONFIRMED' AND b.seat_number IS NOT NULL " +
+                     "  AND b.seat_number NOT LIKE 'RAC%' AND b.seat_number NOT LIKE 'WL%'" +
                      ") " +
                      "ORDER BY s.seat_number LIMIT 1";
         Connection conn = null;
@@ -61,10 +62,11 @@ public class SeatDAO {
     public int countAvailableSeats(int trainId, String classType, String journeyDate) {
         String sql = "SELECT COUNT(*) FROM seats s " +
                      "WHERE s.train_id = ? AND s.class_type = ? AND s.status = 'AVAILABLE' " +
-                     "AND s.seat_id NOT IN (" +
-                     "  SELECT b.seat_id FROM bookings b " +
+                     "AND s.seat_number NOT IN (" +
+                     "  SELECT b.seat_number FROM bookings b " +
                      "  WHERE b.train_id = ? AND b.journey_date = ? " +
-                     "  AND b.status = 'CONFIRMED' AND b.seat_id IS NOT NULL" +
+                     "  AND b.status = 'CONFIRMED' AND b.seat_number IS NOT NULL " +
+                     "  AND b.seat_number NOT LIKE 'RAC%' AND b.seat_number NOT LIKE 'WL%'" +
                      ")";
         Connection conn = null;
         try {
