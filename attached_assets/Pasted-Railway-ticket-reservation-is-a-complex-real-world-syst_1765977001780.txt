@@ -1,0 +1,11 @@
+Railway ticket reservation is a complex real-world system that involves managing passenger information, train schedules, seat availability, ticket booking and cancellation, Reservation Against Cancellation (RAC), and waiting list handling. In real railway systems, these processes are driven by strong backend logic rather than user interface design. However, many academic projects emphasize frontend technologies while providing only limited exposure to the core reservation logic and backend processing.
+
+The objective of this project is to design and develop a Railway Ticket Booking System using Java as the core programming language, where all business logic, validation, and decision-making processes are implemented strictly in Java. The system aims to simulate real-world railway reservation behavior, including seat allocation, ticket confirmation, RAC and waiting list management, ticket cancellation, and automatic promotion of passengers when seats become available.
+
+The application will be developed as a Java-centric web application, using HTML and CSS only for a simple and user-friendly interface, while all backend operations are handled using Java (JDK). A secure login and registration module will be implemented to authenticate users before accessing booking functionalities.
+
+To ensure data persistence and real-time record management, the system will use a MySQL database, connected through JDBC, to store user details, train information, bookings, seat status, and transaction history. This enables the application to maintain data consistency even after system restarts, making it closer to a real-world implementation.
+
+The system will support multiple trains and multiple travel classes (such as Sleeper, AC, and General) using reasonable defaults. The application architecture will follow Object-Oriented Programming (OOPS) principles, including classes, objects, encapsulation, abstraction, inheritance, and polymorphism, to ensure modularity, scalability, and maintainability.
+
+The proposed system is designed to be simple, form-based, and easy to understand, making it suitable for college-level Java project evaluation. It helps students gain hands-on experience in building backend-driven applications, integrating Java with databases, and applying OOPS concepts to solve real-world problems.
